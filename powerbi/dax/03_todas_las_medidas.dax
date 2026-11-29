@@ -1,8 +1,8 @@
-// TODAS LAS MEDIDAS DE UNA VEZ (69 medidas). Archivo generado por scripts/generar_define_dax.py
+// TODAS LAS MEDIDAS DE UNA VEZ (70 medidas). Archivo generado por scripts/generar_define_dax.py
 // 1. Crea la tabla _Medidas (Inicio > Introducir datos > nombre _Medidas > Cargar).
 // 2. Abre la Vista de consultas DAX (4.º ícono de la barra izquierda).
 // 3. Pega TODO este archivo y haz clic en el enlace que aparece arriba de DEFINE:
-//    "Actualizar modelo: agregar 69 medidas nuevas".
+//    "Actualizar modelo: agregar 70 medidas nuevas".
 // 4. (Opcional) Clic en Ejecutar para ver una prueba con 4 KPIs.
 
 DEFINE
@@ -158,6 +158,14 @@ DEFINE
     MEASURE _Medidas[Lesiones con Tiempo Perdido] = SUM ( fact_seguridad_mensual[lesiones_tiempo_perdido] )
 
     MEASURE _Medidas[TRIFR] = DIVIDE ( [Incidentes Registrables], [Horas Hombre] ) * 1000000
+
+    MEASURE _Medidas[TRIFR 12 meses] =
+        VAR _Fin = MAX ( Calendario[Fecha] )
+        RETURN
+            CALCULATE (
+                [TRIFR],
+                DATESINPERIOD ( Calendario[Fecha], _Fin, -12, MONTH )
+            )
 
     MEASURE _Medidas[LTIFR] = DIVIDE ( [Lesiones con Tiempo Perdido], [Horas Hombre] ) * 1000000
 

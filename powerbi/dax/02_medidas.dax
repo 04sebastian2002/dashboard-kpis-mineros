@@ -204,6 +204,15 @@ Lesiones con Tiempo Perdido = SUM ( fact_seguridad_mensual[lesiones_tiempo_perdi
 
 TRIFR = DIVIDE ( [Incidentes Registrables], [Horas Hombre] ) * 1000000
 
+// TRIFR móvil de 12 meses: la forma estándar de ver la tendencia de seguridad
+TRIFR 12 meses =
+VAR _Fin = MAX ( Calendario[Fecha] )
+RETURN
+    CALCULATE (
+        [TRIFR],
+        DATESINPERIOD ( Calendario[Fecha], _Fin, -12, MONTH )
+    )
+
 LTIFR = DIVIDE ( [Lesiones con Tiempo Perdido], [Horas Hombre] ) * 1000000
 
 // Índice de severidad: días perdidos por millón de HH

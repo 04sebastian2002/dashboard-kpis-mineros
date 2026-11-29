@@ -209,6 +209,10 @@ createOrReplace
 			formatString: #,0.00
 			displayFolder: Seguridad
 
+		measure 'TRIFR 12 meses' = VAR _Fin = MAX ( Calendario[Fecha] ) RETURN CALCULATE ( [TRIFR], DATESINPERIOD ( Calendario[Fecha], _Fin, -12, MONTH ) )
+			formatString: #,0
+			displayFolder: Seguridad
+
 		measure 'LTIFR' = DIVIDE ( [Lesiones con Tiempo Perdido], [Horas Hombre] ) * 1000000
 			formatString: #,0.00
 			displayFolder: Seguridad
