@@ -208,3 +208,51 @@ título y los filtros (segmentaciones) de **Año** y **Mes**.
 | Error 404 al leer los CSV | El repo no es público o el valor de `RutaDatos` está mal escrito (debe terminar en `/`). |
 | La API del BCRP no responde | Prueba la URL en el navegador: `https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01652XM/json/2024-1/2024-6/esp` |
 | Las medidas de tiempo dan en blanco | Falta marcar Calendario como tabla de fechas, o falta la relación con la tabla. |
+
+---
+
+## Parte 8. Diseño "centro de control minero" (opcional)
+
+### 8.1 Tema oscuro
+**Diseño > Importar tema** > `powerbi/tema-minero-oscuro.json`.
+
+### 8.2 Fondo de cada página
+Las imágenes están en `powerbi/fondos/` (una por página, 2560 × 1440).
+1. Haz clic en un espacio vacío de la página (sin visual seleccionado).
+2. **Visualizaciones > pincel (Formato de página) > Fondo del lienzo**:
+   - **Imagen:** Examinar > el PNG de esa página.
+   - **Ajuste de imagen:** *Ajustar*.
+   - **Transparencia:** 0 %.
+3. **Configuración del lienzo:** tipo *16:9* (1280 × 720).
+
+| Página | Imagen |
+|---|---|
+| Resumen | `1-resumen.png` |
+| Mercado de metales | `2-mercado.png` |
+| Producción | `3-produccion.png` |
+| Equipos | `4-equipos.png` |
+| Costos | `5-costos.png` |
+| Seguridad y ESG | `6-seguridad.png` |
+| Perú en el mundo | `7-peru.png` |
+
+### 8.3 Botones de navegación (sobre el menú lateral)
+**Insertar > Botones > En blanco**. En *Formato > General > Propiedades*, tamaño y posición:
+
+| Botón | X | Y | Ancho | Alto | Acción: navegación de página |
+|---|---|---|---|---|---|
+| Resumen | 6 | 84 | 68 | 68 | Resumen |
+| Mercado | 6 | 160 | 68 | 68 | Mercado de metales |
+| Producción | 6 | 236 | 68 | 68 | Producción |
+| Flota | 6 | 312 | 68 | 68 | Equipos |
+| Costos | 6 | 388 | 68 | 68 | Costos |
+| Seguridad | 6 | 464 | 68 | 68 | Seguridad y ESG |
+| Perú | 6 | 540 | 68 | 68 | Perú en el mundo |
+
+Copia los 7 botones a todas las páginas (Ctrl + C / Ctrl + V los pega en la misma posición).
+En Desktop se navega con **Ctrl + clic**; publicado, con un clic.
+
+### 8.4 Zona útil para los visuales
+- Encabezado: hasta **Y = 84** (la segmentación de año va arriba a la derecha, X ≈ 980).
+- Visuales: de **X = 96 a 1264** y de **Y = 96 a 696**.
+
+Los fondos se regeneran con `scripts/fondos/generar_fondos.js` (ver comentario al inicio).

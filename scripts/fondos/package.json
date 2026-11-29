@@ -1,0 +1,11 @@
+{
+  "name": "fondos-dashboard-minero",
+  "private": true,
+  "description": "Genera las imágenes de fondo del dashboard",
+  "scripts": { "generar": "node generar_fondos.js" },
+  "dependencies": {
+    "@fontsource/barlow": "5.0.13",
+    "@fontsource/barlow-condensed": "5.0.13",
+    "@fontsource/jetbrains-mono": "5.0.20"
+  }
+}

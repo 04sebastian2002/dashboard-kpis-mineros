@@ -1,0 +1,62 @@
+{
+  "name": "Centro de Control Minero (oscuro)",
+  "dataColors": ["#E0A06A", "#7FB3D5", "#F2C14E", "#8C9BA8", "#6FCF97", "#E57373", "#B39DDB", "#B87333"],
+  "background": "#161D23",
+  "foreground": "#E8EDF2",
+  "tableAccent": "#E0A06A",
+  "good": "#6FCF97",
+  "neutral": "#F2C14E",
+  "bad": "#E57373",
+  "maximum": "#E0A06A",
+  "center": "#5A4A3A",
+  "minimum": "#161D23",
+  "textClasses": {
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 30, "color": "#F5F7F9" },
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#F5F7F9" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#E0A06A" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#AEBBC7" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#161D23" } }, "transparency": 8 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#3A2E24" } }, "radius": 12 }],
+        "dropShadow": [{ "show": false }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#F5F7F9" } }, "fontSize": 13 }],
+        "subTitle": [{ "fontColor": { "solid": { "color": "#8C9BA8" } } }],
+        "visualHeader": [{ "foreground": { "solid": { "color": "#AEBBC7" } }, "background": { "solid": { "color": "#161D23" } }, "transparency": 0 }],
+        "visualTooltip": [{ "background": { "solid": { "color": "#0E1418" } }, "titleFontColor": { "solid": { "color": "#E0A06A" } }, "valueFontColor": { "solid": { "color": "#F5F7F9" } } }],
+        "categoryAxis": [{ "labelColor": { "solid": { "color": "#AEBBC7" } }, "titleColor": { "solid": { "color": "#8C9BA8" } }, "gridlineColor": { "solid": { "color": "#26313A" } } }],
+        "valueAxis": [{ "labelColor": { "solid": { "color": "#AEBBC7" } }, "titleColor": { "solid": { "color": "#8C9BA8" } }, "gridlineColor": { "solid": { "color": "#26313A" } } }],
+        "legend": [{ "labelColor": { "solid": { "color": "#AEBBC7" } } }],
+        "labels": [{ "color": { "solid": { "color": "#E8EDF2" } } }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#0E1418" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#0A0F12" } } }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [{ "fontColor": { "solid": { "color": "#E8EDF2" } }, "background": { "solid": { "color": "#1E272F" } } }],
+        "header": [{ "fontColor": { "solid": { "color": "#E0A06A" } } }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#E0A06A" } }, "backColor": { "solid": { "color": "#1E272F" } } }],
+        "values": [{ "fontColorPrimary": { "solid": { "color": "#E8EDF2" } }, "backColorPrimary": { "solid": { "color": "#161D23" } }, "fontColorSecondary": { "solid": { "color": "#E8EDF2" } }, "backColorSecondary": { "solid": { "color": "#1A2229" } } }],
+        "total": [{ "fontColor": { "solid": { "color": "#F5F7F9" } }, "backColor": { "solid": { "color": "#1E272F" } } }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#E0A06A" } }, "backColor": { "solid": { "color": "#1E272F" } } }],
+        "rowHeaders": [{ "fontColor": { "solid": { "color": "#E8EDF2" } }, "backColor": { "solid": { "color": "#161D23" } } }],
+        "values": [{ "fontColorPrimary": { "solid": { "color": "#E8EDF2" } }, "backColorPrimary": { "solid": { "color": "#161D23" } } }]
+      }
+    }
+  }
+}
