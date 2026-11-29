@@ -266,6 +266,10 @@ RETURN
         ) + 1
     )
 
+// Resalta al Perú en cobre y al resto en gris (formato condicional de barras)
+Color Perú =
+IF ( SELECTEDVALUE ( fact_indicadores_pais[pais_iso3] ) = "PER", "#B87333", "#8A9BA8" )
+
 // =====================================================================
 // [Textos dinámicos]  para títulos y tarjetas
 // =====================================================================

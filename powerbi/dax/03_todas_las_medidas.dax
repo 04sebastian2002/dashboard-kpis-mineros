@@ -1,8 +1,8 @@
-// TODAS LAS MEDIDAS DE UNA VEZ (70 medidas). Archivo generado por scripts/generar_define_dax.py
+// TODAS LAS MEDIDAS DE UNA VEZ (71 medidas). Archivo generado por scripts/generar_define_dax.py
 // 1. Crea la tabla _Medidas (Inicio > Introducir datos > nombre _Medidas > Cargar).
 // 2. Abre la Vista de consultas DAX (4.º ícono de la barra izquierda).
 // 3. Pega TODO este archivo y haz clic en el enlace que aparece arriba de DEFINE:
-//    "Actualizar modelo: agregar 70 medidas nuevas".
+//    "Actualizar modelo: agregar 71 medidas nuevas".
 // 4. (Opcional) Clic en Ejecutar para ver una prueba con 4 KPIs.
 
 DEFINE
@@ -207,6 +207,8 @@ DEFINE
                     )
                 ) + 1
             )
+
+    MEASURE _Medidas[Color Perú] = IF ( SELECTEDVALUE ( fact_indicadores_pais[pais_iso3] ) = "PER", "#B87333", "#8A9BA8" )
 
     MEASURE _Medidas[Última Actualización Precios] = "Precios BCRP al " & FORMAT ( MAX ( fact_precios_metales[fecha] ), "mmmm yyyy", "es-PE" )
 

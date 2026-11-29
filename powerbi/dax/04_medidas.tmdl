@@ -273,6 +273,9 @@ createOrReplace
 			formatString: 0
 			displayFolder: Perú en el mundo
 
+		measure 'Color Perú' = IF ( SELECTEDVALUE ( fact_indicadores_pais[pais_iso3] ) = "PER", "#B87333", "#8A9BA8" )
+			displayFolder: Perú en el mundo
+
 		measure 'Última Actualización Precios' = "Precios BCRP al " & FORMAT ( MAX ( fact_precios_metales[fecha] ), "mmmm yyyy", "es-PE" )
 			displayFolder: Textos dinámicos
 
