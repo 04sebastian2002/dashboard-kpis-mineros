@@ -222,7 +222,11 @@ def fact_ambiental(prod: pd.DataFrame) -> pd.DataFrame:
     agua_total = proc_mes * rng.normal(0.65, 0.03, n_meses)  # m3 por t procesada
     recirculacion = np.clip(np.linspace(0.72, 0.82, n_meses) + rng.normal(0, 0.01, n_meses), 0, 0.95)
     energia = proc_mes * rng.normal(0.024, 0.001, n_meses)  # MWh por t
-    renovable = np.clip(np.linspace(0.35, 0.55, n_meses), 0, 1)
+    # La energía renovable sube por escalones, al firmarse cada contrato (PPA) solar o eólico
+    renovable = np.select(
+        [meses < "2024-07-01", meses < "2025-07-01"], [0.35, 0.46], default=0.55
+    ) + rng.normal(0, 0.012, n_meses)
+    renovable = np.clip(renovable, 0, 1)
     emisiones = energia * (1 - renovable) * 0.42 + proc_mes * 0.0035  # tCO2e (red + diésel)
     return pd.DataFrame(
         {
