@@ -1,8 +1,8 @@
-// TODAS LAS MEDIDAS DE UNA VEZ (67 medidas). Archivo generado por scripts/generar_define_dax.py
+// TODAS LAS MEDIDAS DE UNA VEZ (69 medidas). Archivo generado por scripts/generar_define_dax.py
 // 1. Crea la tabla _Medidas (Inicio > Introducir datos > nombre _Medidas > Cargar).
 // 2. Abre la Vista de consultas DAX (4.º ícono de la barra izquierda).
 // 3. Pega TODO este archivo y haz clic en el enlace que aparece arriba de DEFINE:
-//    "Actualizar modelo: agregar 67 medidas nuevas".
+//    "Actualizar modelo: agregar 69 medidas nuevas".
 // 4. (Opcional) Clic en Ejecutar para ver una prueba con 4 KPIs.
 
 DEFINE
@@ -140,6 +140,10 @@ DEFINE
             VALUES ( Calendario[Inicio de mes] ),
             CALCULATE ( [Cu Fino (t)] * 2204.62 * [Precio Cu (US$/lb)] )
         )
+
+    MEASURE _Medidas[Costo Cash (texto)] = FORMAT ( [Costo Cash (US$)] / 1000000, "#,0" ) & " M US$"
+
+    MEASURE _Medidas[Ingreso Estimado (texto)] = FORMAT ( [Ingreso Estimado Cu (US$)] / 1000000, "#,0" ) & " M US$"
 
     MEASURE _Medidas[Margen Cash (US$)] = [Ingreso Estimado Cu (US$)] - [Costo Cash (US$)]
 

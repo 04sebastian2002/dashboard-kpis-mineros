@@ -173,6 +173,14 @@ createOrReplace
 			formatString: #,0
 			displayFolder: Costos y finanzas
 
+		measure 'Costo Cash (texto)' = FORMAT ( [Costo Cash (US$)] / 1000000, "#,0" ) & " M US$"
+			formatString: #,0
+			displayFolder: Costos y finanzas
+
+		measure 'Ingreso Estimado (texto)' = FORMAT ( [Ingreso Estimado Cu (US$)] / 1000000, "#,0" ) & " M US$"
+			formatString: #,0
+			displayFolder: Costos y finanzas
+
 		measure 'Margen Cash (US$)' = [Ingreso Estimado Cu (US$)] - [Costo Cash (US$)]
 			formatString: #,0
 			displayFolder: Costos y finanzas

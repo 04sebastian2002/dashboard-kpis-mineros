@@ -179,6 +179,13 @@ SUMX (
     CALCULATE ( [Cu Fino (t)] * 2204.62 * [Precio Cu (US$/lb)] )
 )
 
+// Versiones en texto para tarjetas: "2,413 M US$" (la tarjeta nueva no siempre deja elegir millones)
+Costo Cash (texto) =
+FORMAT ( [Costo Cash (US$)] / 1000000, "#,0" ) & " M US$"
+
+Ingreso Estimado (texto) =
+FORMAT ( [Ingreso Estimado Cu (US$)] / 1000000, "#,0" ) & " M US$"
+
 Margen Cash (US$) = [Ingreso Estimado Cu (US$)] - [Costo Cash (US$)]
 
 Margen Cash (%) = DIVIDE ( [Margen Cash (US$)], [Ingreso Estimado Cu (US$)] )
