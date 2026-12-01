@@ -149,8 +149,8 @@ def cuadro(k):
     pal = mezcla.quantize(colors=255, method=Image.Quantize.MEDIANCUT)
     pal.putpalette(pal.getpalette()[: 255 * 3] + list(FONDO))
     transp = 255
-    datos = list(pal.getdata())
-    a = list(alfa.getdata())
+    datos = list(pal.get_flattened_data())
+    a = list(alfa.get_flattened_data())
     pal.putdata([transp if a[i] < 24 else v for i, v in enumerate(datos)])
     pal.info["transparency"] = transp
     return pal
